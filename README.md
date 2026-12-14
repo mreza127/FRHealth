@@ -28,11 +28,8 @@ src/
 ├── Debouncer.v     Button debouncer / edge detector (used for Start, Reset, Skip)
 ├── SevenSeg.v      Drives a 4-digit multiplexed 7-segment display (round count + time remaining)
 ├── mainLcd.v       HD44780-style 16x2 character LCD driver (round/time + exercise name)
-├── ALL.v           All of the modules above concatenated into a single file (for toolchains that need one file)
 └── TCalc_tb.v      Testbench for TCalc: reads test vectors from input.txt, writes results to output.txt
 ```
-
-`ALL.v` is a generated convenience bundle, not a separate design — keep it in sync with the individual files (or regenerate it) if you make changes, rather than editing it directly.
 
 ## Top-level interface (`FRHealth`)
 
@@ -104,4 +101,3 @@ This repository contains only the design sources — there is no included pin/co
 
 - Workout interval lengths (45 s work / 15 s rest) and the list of exercise names are hard-coded in `FSM.v` and `mainLcd.v` respectively.
 - `seg_sel` is 5 bits wide but only the lower 4 are driven (4-digit display).
-- No license file is currently included in this repository — add one if you intend to share or reuse this code.
